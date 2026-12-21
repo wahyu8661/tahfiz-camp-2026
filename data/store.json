@@ -1,0 +1,9 @@
+{
+  "evaluations": [],
+  "session_attendance": {},
+  "admin_auth": {
+    "salt": "5a530faaff0535f82d1ac95f31b10718",
+    "hash": "99fcd199be975a4bde0911097ffbc43a4ec2ce0c39bd3bdbe1655282e49cca3672f6207a80d708e2ae9e225da3fc95a26282248ad3c7e7e9692d730ca292b9a2",
+    "created_at": "2026-12-21T02:24:35.312Z"
+  }
+}

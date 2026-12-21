@@ -1,0 +1,6 @@
+{
+  "name": "Tahfizh Camp Attaufiq — Evaluasi & Presensi",
+  "description": "Formulir evaluasi materi, fasilitas, kesan pesan peserta serta dashboard admin presensi per sesi rundown terintegrasi Supabase untuk Tahfizh Camp 2026-2027 SMP-SMA Islam Attaufiq Plus Tahfizh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
