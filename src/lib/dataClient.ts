@@ -60,7 +60,11 @@ const directSessions = new Set<string>();
 
 function getDirectSupabaseConfig(): { baseUrl: string; apiKey: string } | null {
   const rawUrl = String(import.meta.env.VITE_SUPABASE_URL || '').trim();
-  const apiKey = String(import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || '').trim();
+  const apiKey = String(
+    import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+      import.meta.env.VITE_SUPABASE_ANON_KEY ||
+      ''
+  ).trim();
   if (!rawUrl || !apiKey) return null;
   try {
     const parsed = new URL(rawUrl);
@@ -112,7 +116,7 @@ async function sbFetch(path: string, init: RequestInit = {}): Promise<Response> 
   const cfg = getDirectSupabaseConfig();
   if (!cfg) {
     throw new Error(
-      'Konfigurasi Supabase belum tersedia. Pastikan VITE_SUPABASE_URL dan VITE_SUPABASE_PUBLISHABLE_KEY sudah diatur.'
+      'Konfigurasi Supabase belum tersedia di hosting ini. Tambahkan VITE_SUPABASE_URL dan VITE_SUPABASE_PUBLISHABLE_KEY di Vercel → Settings → Environment Variables, lalu lakukan Redeploy.'
     );
   }
   const safePath = path.startsWith('/') ? path : `/${path}`;

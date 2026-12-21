@@ -432,9 +432,27 @@ export function AdminDashboard({ token, onTokenChange }: AdminDashboardProps) {
           )}
 
           {!overview ? (
-            <div className="bg-white border border-[#E5DEC9] rounded-xl p-10 text-center text-sm text-[#5E6786]">
-              Memuat analitik peserta dan presensi dari Supabase...
-            </div>
+            loadingData || !dataError ? (
+              <div className="bg-white border border-[#E5DEC9] rounded-xl p-10 text-center text-sm text-[#5E6786]">
+                Memuat analitik peserta dan presensi dari Supabase...
+              </div>
+            ) : (
+              <div className="bg-white border border-[#E5DEC9] rounded-xl p-10 text-center space-y-4">
+                <p className="text-sm text-[#5E6786] max-w-lg mx-auto leading-relaxed">
+                  Data dashboard belum dapat dimuat. Setelah menambahkan variabel lingkungan di
+                  Vercel dan melakukan <span className="font-semibold text-[#101942]">Redeploy</span>,
+                  klik tombol di bawah ini untuk mencoba kembali.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => void fetchOverview(true)}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#102380] text-white text-xs font-semibold hover:bg-[#0B1A63] cursor-pointer"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                  Coba Muat Ulang
+                </button>
+              </div>
+            )
           ) : activeTab === 'overview' ? (
             <div className="space-y-6">
               {/* Top Heading */}
